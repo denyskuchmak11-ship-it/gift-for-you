@@ -24,8 +24,13 @@
       user-select: none;
     }
 
-    body {
+    html, body {
+      width: 100%;
+      height: 100%;
       min-height: 100dvh;
+    }
+
+    body {
       background: radial-gradient(circle at 50% 25%, var(--bg-bottom) 0%, var(--bg-top) 85%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -45,7 +50,7 @@
       z-index: 1;
     }
 
-    /* Вікно з питанням */
+    /* Вікно з питанням строго по центру */
     .card {
       position: relative;
       z-index: 10;
@@ -64,7 +69,6 @@
       opacity: 0;
       transform: scale(0.9);
       pointer-events: none;
-      position: absolute;
     }
 
     .badge {
@@ -133,9 +137,10 @@
       z-index: 20;
     }
 
-    /* Сцена лише з ASCII-ялинкою по центру */
+    /* Сцена з ASCII-ялинкою поверх усього екрана по центру */
     .tree-stage {
-      position: relative;
+      position: fixed;
+      inset: 0;
       z-index: 10;
       display: flex;
       align-items: center;
@@ -226,7 +231,6 @@
     let dodgeCount = 0;
     let fireworksActive = false;
 
-    // Логіка втечі кнопки "Ні" (для миші та сенсорного екрана)
     function moveNoButton(e) {
       if (e) e.preventDefault();
 
@@ -275,7 +279,6 @@
     noBtn.addEventListener("touchstart", moveNoButton, { passive: false });
     noBtn.addEventListener("click", moveNoButton);
 
-    // Побудова ASCII-ялинки з гірляндами
     const treePattern = [
       "          ★          ",
       "          ▲          ",
@@ -319,7 +322,6 @@
       });
     }, 450);
 
-    // Натискання на "Так"
     yesBtn.addEventListener("click", () => {
       questionCard.classList.add("hidden");
       noBtn.style.display = "none";
@@ -331,9 +333,6 @@
       }
     });
 
-    // ==========================================
-    // CANVAS: СНІГОПАД + ФЕЄРВЕРКИ
-    // ==========================================
     const canvas = document.getElementById("skyCanvas");
     const ctx = canvas.getContext("2d");
     let W = (canvas.width = window.innerWidth);
@@ -388,7 +387,6 @@
       ctx.fillStyle = "rgba(3, 9, 23, 0.28)";
       ctx.fillRect(0, 0, W, H);
 
-      // Сніг
       ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
       snowflakes.forEach((s) => {
         s.y += s.speedY;
@@ -403,7 +401,6 @@
         ctx.fill();
       });
 
-      // Феєрверки після натискання "Так"
       if (fireworksActive && Math.random() < 0.045) {
         launchRocket();
       }
